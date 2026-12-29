@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: adtt_update
+    # Reads DB_HOST/DB_USER/DB_PASS/DB_NAME/PORT/POLL_MS/CLIENT_ORIGIN from .env
+    env_file: .env
+    ports:
+      # Maps host PORT -> container PORT (defaults to 5030 via .env)
+      - "${PORT:-5030}:${PORT:-5030}"
+    restart: unless-stopped
