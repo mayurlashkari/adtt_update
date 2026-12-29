@@ -1,6 +1,8 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: adtt_update
     # Reads DB_HOST/DB_USER/DB_PASS/DB_NAME/PORT/POLL_MS/CLIENT_ORIGIN from .env
     env_file: .env

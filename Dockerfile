@@ -21,7 +21,15 @@ COPY . .
 # Run as the non-root user that the node image provides.
 USER node
 
-# The app reads PORT from the environment (defaults to 5030 via .env).
+# Non-secret runtime defaults baked into the image so a plain `docker run`
+# starts sensibly. DB connection settings (DB_HOST/DB_USER/DB_PASS/DB_NAME)
+# are intentionally NOT set here — they are deployment-specific and DB_PASS is
+# a secret, so pass them at runtime with -e or --env-file.
+ENV PORT=5030 \
+    POLL_MS=500 \
+    CLIENT_ORIGIN=*
+
+# The app reads PORT from the environment (defaults to 5030).
 EXPOSE 5030
 
 CMD ["node", "server.js"]

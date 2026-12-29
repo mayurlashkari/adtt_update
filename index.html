@@ -1,6 +1,6 @@
-<script src="http://192.168.1.165:5030/socket.io/socket.io.js"></script>
+<script src="http://192.168.1.166:5030/socket.io/socket.io.js"></script>
 <script>
-  const socket = io('http://192.168.1.165:5030');
+  const socket = io('http://192.168.1.166:5030');
 
   socket.on('connect', () => {
     socket.emit('subscribe', 'TEST_LAYOUT');
